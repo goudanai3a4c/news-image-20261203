@@ -2,116 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The World in a Day — Thursday 3 December 2026</title>
+<title>The World in a Day — 3 December 2026</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1024px; height: 1024px; overflow: hidden; background: #fff; }
+  html, body { width: 1024px; height: 1024px; }
   body {
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    color: #111; padding: 26px 30px 20px 30px;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #fff; color: #111;
+    padding: 26px 30px 20px;
     display: flex; flex-direction: column;
   }
-  .rule { border: none; border-top: 3px solid #111; }
-  .rule-thin { border: none; border-top: 1px solid #111; }
-  .rule-double { border: none; border-top: 1px solid #111; border-bottom: 3px solid #111; height: 6px; }
+  .sans { font-family: 'Helvetica Neue', Arial, sans-serif; }
 
-  /* ---------- Masthead ---------- */
-  .masthead { text-align: center; }
-  .masthead .top-line {
-    display: flex; justify-content: space-between;
-    font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 2.5px;
-    text-transform: uppercase; color: #333; padding-bottom: 6px;
-  }
-  .masthead h1 {
-    font-size: 74px; line-height: 0.95; font-weight: 900; letter-spacing: 1px;
-    padding: 8px 0 4px 0;
-  }
-  .masthead .tagline {
-    font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 6px;
-    text-transform: uppercase; padding: 6px 0 8px 0; color: #333;
-  }
+  /* ---- masthead ---- */
+  .toprow { display: flex; justify-content: space-between; align-items: baseline; }
+  .toprow span { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px;
+    letter-spacing: 2.5px; text-transform: uppercase; color: #222; }
+  .rule3 { border-top: 3px solid #111; margin: 8px 0 0; }
+  .nameplate { text-align: center; font-size: 74px; font-weight: 900; line-height: 1.04;
+    letter-spacing: 1px; padding: 6px 0 2px; }
+  .tagline { text-align: center; font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: #222;
+    padding-bottom: 8px; }
+  .rule-double { border-top: 3px solid #111; border-bottom: 1px solid #111; height: 5px; }
 
-  /* ---------- Date band ---------- */
-  .dateband {
-    background: #111; color: #fff; margin-top: 10px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 18px;
-  }
-  .dateband .date { font-size: 38px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
-  .dateband .side {
-    font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; letter-spacing: 1.5px;
-    text-transform: uppercase; text-align: right; line-height: 1.5; color: #ddd;
-  }
+  /* ---- date band ---- */
+  .dateband { background: #111; color: #fff; display: flex; justify-content: space-between;
+    align-items: center; padding: 9px 14px; margin: 10px 0 0; }
+  .dateband .date { font-size: 38px; font-weight: 900; letter-spacing: 0.5px; }
+  .dateband .side { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px;
+    line-height: 1.35; text-align: right; color: #eee; }
 
-  /* ---------- Headline ---------- */
-  .headline { padding: 14px 0 12px 0; border-bottom: 3px solid #111; }
-  .kicker {
-    font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold;
-    letter-spacing: 3px; text-transform: uppercase; color: #1d4e89;
-  }
-  .headline h2 { font-size: 88px; line-height: 0.98; font-weight: 900; letter-spacing: -1px; margin: 6px 0 8px 0; }
-  .headline .deck { font-size: 19px; line-height: 1.35; font-style: italic; color: #222; }
-  .headline .facts {
-    display: flex; justify-content: space-between; margin-top: 10px; padding-top: 9px;
-    border-top: 1px solid #999;
-    font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #333;
-  }
-  .headline .facts b { color: #111; }
+  /* ---- headline ---- */
+  .headline { padding: 14px 0 12px; border-bottom: 1px solid #999; }
+  .kicker { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: #1d4e89; }
+  .headline h2 { font-size: 88px; font-weight: 900; line-height: 0.98; letter-spacing: -0.5px;
+    padding: 4px 0 8px; }
+  .lede { font-size: 19px; font-style: italic; line-height: 1.35; color: #222; }
+  .facts { display: flex; gap: 0; margin-top: 11px; font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px; color: #333; }
+  .facts span { flex: 1; }
+  .facts span + span { border-left: 1px solid #bbb; padding-left: 12px; margin-left: 12px; }
+  .facts b { color: #111; }
 
-  /* ---------- Grid ---------- */
-  .grid {
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-    border-bottom: 3px solid #111;
-  }
-  .cell { padding: 12px 14px 12px 0; }
-  .cell:nth-child(odd) { border-right: 1px solid #999; padding-right: 14px; }
-  .cell:nth-child(even) { padding-left: 14px; }
-  .cell:nth-child(1), .cell:nth-child(2) { border-bottom: 1px solid #999; }
+  /* ---- 2x2 grid ---- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+  .cell { padding: 12px 16px 10px 0; }
+  .cell:nth-child(odd) { border-right: 1px solid #bbb; padding-right: 16px; }
+  .cell:nth-child(even) { padding-left: 16px; }
+  .cell:nth-child(1), .cell:nth-child(2) { border-bottom: 1px solid #bbb; }
   .cell .kicker { font-size: 11.5px; }
-  .cell h3 { font-size: 27px; line-height: 1.08; font-weight: 900; margin: 5px 0 6px 0; }
-  .cell h3 .num { color: #1d4e89; }
-  .cell p { font-size: 14.5px; line-height: 1.32; color: #222; }
-  .cell .src { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 1px; color: #666; text-transform: uppercase; margin-top: 5px; }
+  .cell h3 { font-size: 27px; font-weight: 900; line-height: 1.08; padding: 4px 0 6px; }
+  .cell p { font-size: 14.5px; line-height: 1.42; color: #222; }
+  .cell .src { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: #777; margin-top: 7px; }
 
-  /* ---------- Banner ---------- */
-  .banner { padding: 12px 0 12px 0; border-bottom: 3px solid #111; }
-  .banner .row { display: flex; align-items: flex-start; gap: 18px; }
-  .banner .text { flex: 1; }
-  .banner h3 { font-size: 30px; line-height: 1.05; font-weight: 900; margin: 5px 0 6px 0; }
-  .banner p { font-size: 15px; line-height: 1.35; color: #222; }
-  .votebar { width: 300px; flex-shrink: 0; padding-top: 26px; }
-  .votebar .bar { display: flex; height: 22px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; color: #fff; }
-  .votebar .for { background: #1d4e89; width: 68.6%; display: flex; align-items: center; padding-left: 8px; }
-  .votebar .against { background: #999; width: 31.4%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
-  .votebar .cap { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; letter-spacing: 1px; color: #555; text-transform: uppercase; margin-top: 5px; text-align: right; }
+  /* ---- full-width band ---- */
+  .band { display: flex; gap: 22px; border-top: 3px solid #111; padding: 13px 0 12px;
+    align-items: center; }
+  .band .txt { flex: 1; }
+  .band h3 { font-size: 30px; font-weight: 900; line-height: 1.1; padding: 4px 0 6px; }
+  .band p { font-size: 15px; line-height: 1.42; color: #222; }
+  .vote { width: 300px; flex: none; }
+  .vote .bar { display: flex; height: 26px; font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px; font-weight: 700; color: #fff; }
+  .vote .for { background: #1d4e89; width: 73.1%; display: flex; align-items: center; padding-left: 8px; }
+  .vote .against { background: #999; width: 26.9%; display: flex; align-items: center;
+    justify-content: flex-end; padding-right: 8px; }
+  .vote .cap { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10.5px;
+    color: #666; margin-top: 6px; letter-spacing: 0.5px; }
 
-  /* ---------- Ticker ---------- */
-  .ticker {
-    background: #111; color: #fff; margin-top: 12px; padding: 9px 14px;
-    font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.4px;
-    display: flex; gap: 0; align-items: center; white-space: nowrap; overflow: hidden;
-  }
-  .ticker .label { font-weight: bold; color: #ffd23e; letter-spacing: 2px; margin-right: 12px; flex-shrink: 0; }
-  .ticker .item { flex-shrink: 0; }
-  .ticker .sep { color: #ffd23e; margin: 0 12px; flex-shrink: 0; }
+  /* ---- ticker ---- */
+  .ticker { background: #111; color: #fff; display: flex; align-items: center;
+    padding: 8px 10px; margin-top: 2px; }
+  .ticker .wire { background: #f5c518; color: #111; font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 3px 7px; margin-right: 10px;
+    flex: none; }
+  .ticker .items { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10.5px;
+    letter-spacing: 0; white-space: nowrap; overflow: hidden; }
+  .ticker .items i { font-style: normal; color: #f5c518; padding: 0 5px; }
 
-  /* ---------- Footer ---------- */
-  .footer {
-    margin-top: auto; padding-top: 8px;
-    font-family: Arial, Helvetica, sans-serif; font-size: 10px; line-height: 1.5; color: #555;
-    display: flex; justify-content: space-between;
-  }
+  /* ---- footer ---- */
+  .footer { display: flex; justify-content: space-between; padding-top: 8px;
+    font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; color: #888; }
 </style>
 </head>
 <body>
 
-  <div class="masthead">
-    <div class="top-line"><span>One day &middot; One page &middot; The world</span><span>Vol. II &mdash; No. 337</span></div>
-    <hr class="rule">
-    <h1>THE WORLD IN A DAY</h1>
-    <div class="tagline">Every story that mattered &mdash; on a single page</div>
-    <hr class="rule-double">
+  <div class="toprow">
+    <span>One Day &middot; One Page &middot; The World</span>
+    <span>Vol. II &mdash; No. 337</span>
   </div>
+  <div class="rule3"></div>
+  <div class="nameplate">THE WORLD IN A DAY</div>
+  <div class="tagline">Every story that mattered &mdash; on a single page</div>
+  <div class="rule-double"></div>
 
   <div class="dateband">
     <div class="date">THURSDAY &middot; 3 DECEMBER 2026</div>
@@ -121,7 +107,7 @@
   <div class="headline">
     <div class="kicker">The Oracle of Omaha &middot; 1930&ndash;2026</div>
     <h2>BUFFETT DIES AT 96</h2>
-    <div class="deck">Berkshire Hathaway confirms its chairman emeritus died peacefully on Tuesday. Tributes pour in for the investor who built a $1.2&nbsp;trillion empire out of a $20&nbsp;million textile mill &mdash; having pledged almost all of his fortune to charity.</div>
+    <p class="lede">Berkshire Hathaway confirms its chairman emeritus died peacefully on Tuesday. Tributes pour in for the investor who built a $1.2 trillion empire out of a $20 million textile mill &mdash; having pledged almost all of his fortune to charity.</p>
     <div class="facts">
       <span><b>$160bn</b> fortune at death</span>
       <span><b>Greg Abel</b> chief executive since Jan. 2026</span>
@@ -132,15 +118,15 @@
   <div class="grid">
     <div class="cell">
       <div class="kicker">Beijing &middot; Diplomacy</div>
-      <h3>KIM&rsquo;S RED CARPET IN BEIJING</h3>
-      <p>Kim Jong Un makes his first state visit to China in 15 years &mdash; a 21-gun salute, two hours of talks with Xi Jinping, and tea at Zhongnanhai. He heads home on Thursday.</p>
-      <div class="src">Source: AP &middot; Xinhua &middot; CSIS</div>
+      <h3>KIM ENDS FIRST STATE VISIT</h3>
+      <p>Kim Jong Un wraps up his first state visit to China with an economic tour of Tianjin and heads home, after a 21-gun salute, two hours of talks with Xi Jinping and tea at Zhongnanhai.</p>
+      <div class="src">Source: AP &middot; Xinhua &middot; Euronews</div>
     </div>
     <div class="cell">
-      <div class="kicker">Atlantic &middot; Migration</div>
-      <h3><span class="num">224 DEAD</span> OFF MAURITANIA</h3>
-      <p>A migrant boat sailing from Bargny, Senegal, capsizes near Nouadhibou. Of 395 people aboard, 171 survive; officials say the toll may still rise.</p>
-      <div class="src">Source: BBC &middot; IOM &middot; Reuters</div>
+      <div class="kicker">Kyiv &middot; Conflict</div>
+      <h3>4 KILLED AT KYIV MALL</h3>
+      <p>A Russian strike hits a shopping centre in Kyiv&rsquo;s Obolon district, killing four. It is the third straight day of daytime attacks; at least 33 civilians have died in three days.</p>
+      <div class="src">Source: AP &middot; Reuters</div>
     </div>
     <div class="cell">
       <div class="kicker">Washington &middot; Congress</div>
@@ -149,37 +135,35 @@
       <div class="src">Source: Reuters &middot; U.S. Senate</div>
     </div>
     <div class="cell">
-      <div class="kicker">Markets &middot; Energy</div>
-      <h3>BRENT TOPS <span class="num">$96</span></h3>
-      <p>Oil jumps for a second day as two more tankers strike mines in the Strait of Hormuz. Brent hits $96.20, WTI $87.63, after Tuesday&rsquo;s 4.8% surge.</p>
-      <div class="src">Source: Reuters &middot; OilPrice.com</div>
+      <div class="kicker">Technology &middot; Washington</div>
+      <h3>HUANG: CHIPS &lsquo;BEING SMUGGLED&rsquo;</h3>
+      <p>Nvidia&rsquo;s Jensen Huang tells the Senate Banking Committee he believes computers with his firm&rsquo;s chips are being smuggled into China, after three hours of grilling. He denies knowingly selling to diverters.</p>
+      <div class="src">Source: Senate Banking Committee &middot; Reuters</div>
     </div>
   </div>
 
-  <div class="banner">
-    <div class="row">
-      <div class="text">
-        <div class="kicker">New Delhi &middot; Parliament</div>
-        <h3>INDIA VOTES TO EXPAND PARLIAMENT</h3>
-        <p>The Lok Sabha passes the Delimitation Bills: seats rise from 790 to 850, a third reserved for women. The Rajya Sabha opens its debate today.</p>
+  <div class="band">
+    <div class="txt">
+      <div class="kicker">New Delhi &middot; Parliament</div>
+      <h3>PARLIAMENT CLEARS SEAT EXPANSION</h3>
+      <p>The Rajya Sabha passes the delimitation package 177&ndash;65, days after the Lok Sabha&rsquo;s 363&ndash;166. Lok Sabha seats rise to a maximum of 850, a third reserved for women; 14 of 28 states must now ratify.</p>
+    </div>
+    <div class="vote">
+      <div class="bar">
+        <div class="for">177 FOR &middot; 73.1%</div>
+        <div class="against">65 &middot; 26.9%</div>
       </div>
-      <div class="votebar">
-        <div class="bar"><div class="for">363 FOR</div><div class="against">166 AGAINST</div></div>
-        <div class="cap">Lok Sabha vote &middot; 2 December 2026</div>
-      </div>
+      <div class="cap">Rajya Sabha vote &middot; 3 December 2026</div>
     </div>
   </div>
 
   <div class="ticker">
-    <span class="label">WIRE</span>
-    <span class="item">MICHAEL CAINE DIES AT 93</span><span class="sep">&#9670;</span>
-    <span class="item">GERMANY PLANS &euro;6.7BN SPACE DEFENCE</span><span class="sep">&#9670;</span>
-    <span class="item">INDIA GDP GROWS 7.9%</span><span class="sep">&#9670;</span>
-    <span class="item">GUKESH DRAWS GAME 7</span>
+    <span class="wire">WIRE</span>
+    <span class="items">NEPAL DECLARES 3,915 FLOOD MISSING DEAD <i>&#9670;</i> BITCOIN SINKS TOWARD $50,000 <i>&#9670;</i> BRENT RETREATS AFTER HORMUZ RALLY <i>&#9670;</i> MAURITANIA BOAT TOLL 224</span>
   </div>
 
   <div class="footer">
-    <span>Compiled Thursday 3 December 2026, morning editions. Figures as reported by the sources named; tolls and prices may be revised.</span>
+    <span>Compiled Thursday 3 December 2026, evening editions. Figures as reported by the sources named; tolls and prices may be revised.</span>
     <span>THE WORLD IN A DAY</span>
   </div>
 
